@@ -19,14 +19,38 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Experience</h2>
 
       <div class="space-y-8">
-        <div class="space-y-2 pb-8 border-b border-gray-200 dark:border-green-500/20 last:border-b-0">
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white">Senior Software Engineer</h3>
-          <p class="text-gray-600 dark:text-gray-400">CallRevu · Remote • May 2024 - Present</p>
+        <div class="space-y-3 pb-8 border-b border-gray-200 dark:border-green-500/20 last:border-b-0">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">Principal Consultant</h3>
+          <p class="text-gray-600 dark:text-gray-400">SavvyGeeks · Remote • 2022 - Present</p>
+          <ul class="space-y-2 text-gray-700 dark:text-gray-300 pl-5">
+            <li>• Independent consulting practice delivering full-stack features, integrations, and technical direction for small and mid-size clients</li>
+            <li>• Designed and implemented an SSO/identity integration for an education technology client, enabling district-wide single sign-on into their curriculum platform</li>
+            <li>• Developed and supported production features using Ruby on Rails, Vue.js, and PostgreSQL, working directly with stakeholders</li>
+            <li>• Built customer-facing tools for small business clients using Nuxt.js, Supabase, and PostgreSQL</li>
+          </ul>
         </div>
 
-        <div class="space-y-2 pb-8 border-b border-gray-200 dark:border-green-500/20">
+        <div class="space-y-3 pb-8 border-b border-gray-200 dark:border-green-500/20">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">Senior Software Engineer</h3>
+          <p class="text-gray-600 dark:text-gray-400">CallRevu · Remote • May 2024 - Present</p>
+          <ul class="space-y-2 text-gray-700 dark:text-gray-300 pl-5">
+            <li>• Hardened production integrations against rate-limit cascades, authentication failures, race conditions, and timestamp/timezone defects across dealership delivery pipelines</li>
+            <li>• Modernized core backend services onto current .NET runtimes while preserving existing business functionality</li>
+            <li>• Expanded CRM/SMS connectivity with major dealership platforms, including click-to-call support</li>
+            <li>• Built a consent-greeting workflow and custom recording-selection feature spanning service and database layers</li>
+            <li>• Built foundational pieces of an internal API, including authentication, account lookup, and audit logging</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 pb-8 border-b border-gray-200 dark:border-green-500/20">
           <h3 class="text-xl font-bold text-gray-900 dark:text-white">Senior Software Engineer</h3>
           <p class="text-gray-600 dark:text-gray-400">TotalCX (formerly InteractiveTel) · Cypress, TX • May 2019 - May 2024 · 5 yrs 1 mo</p>
+          <ul class="space-y-2 text-gray-700 dark:text-gray-300 pl-5">
+            <li>• Led a multiyear effort to modernize audio-based call matching, replacing a legacy Windows/.NET Framework implementation with a cross-platform Linux worker</li>
+            <li>• Built and evolved core reporting infrastructure — PDF/CSV export, scheduled delivery, and dispatch reliability — the primary way customers accessed call data</li>
+            <li>• Designed call data modeling to capture call progression across queues, agents, and transfers, improving attribution accuracy</li>
+            <li>• Expanded CRM connectivity across multiple third-party integration partners</li>
+          </ul>
         </div>
 
         <div class="space-y-3 pb-8 border-b border-gray-200 dark:border-green-500/20">
@@ -119,7 +143,8 @@ import Layout from '../layouts/Layout.astro';
     <!-- Download -->
     <section class="pt-8 border-t border-gray-200 dark:border-green-500/20">
       <a
-        href="#"
+        href="/Jay_Jackson_Resume.pdf"
+        download
         class="inline-flex items-center text-blue-600 dark:text-green-400 hover:text-blue-700 dark:hover:text-green-300 font-semibold transition-colors"
       >
         Download PDF Resume →
