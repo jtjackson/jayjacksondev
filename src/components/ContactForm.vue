@@ -5,22 +5,36 @@ const form = ref({
   name: '',
   email: '',
   subject: '',
-  message: ''
+  message: '',
+  contact_extra: '' // honeypot, see template
 });
 
 const isSubmitting = ref(false);
 const submitMessage = ref('');
 const submitSuccess = ref(false);
 
+const sendError = 'There was an error sending your message. Please try again or contact me directly via social media.';
+
 const submitForm = async () => {
   isSubmitting.value = true;
   submitMessage.value = '';
 
   try {
-    // Simulate form submission - replace with actual API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    // Handled by functions/api/contact.js
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form.value)
+    });
+    const result = await response.json().catch(() => null);
 
-    // For now, just show a success message
+    if (!response.ok || !result?.ok) {
+      // 400s explain what to correct; anything else is a problem on our side.
+      submitSuccess.value = false;
+      submitMessage.value = response.status === 400 && result?.error ? result.error : sendError;
+      return;
+    }
+
     submitSuccess.value = true;
     submitMessage.value = "Thank you for your message! I'll get back to you soon.";
 
@@ -29,12 +43,13 @@ const submitForm = async () => {
       name: '',
       email: '',
       subject: '',
-      message: ''
+      message: '',
+      contact_extra: ''
     };
 
   } catch (error) {
     submitSuccess.value = false;
-    submitMessage.value = 'There was an error sending your message. Please try again or contact me directly via social media.';
+    submitMessage.value = sendError;
   } finally {
     isSubmitting.value = false;
   }
@@ -51,6 +66,7 @@ const submitForm = async () => {
         <input
           id="name"
           v-model="form.name"
+          maxlength="100"
           type="text"
           required
           autocomplete="name"
@@ -66,6 +82,7 @@ const submitForm = async () => {
         <input
           id="email"
           v-model="form.email"
+          maxlength="254"
           type="email"
           required
           autocomplete="email"
@@ -82,6 +99,7 @@ const submitForm = async () => {
       <input
         id="subject"
         v-model="form.subject"
+        maxlength="150"
         type="text"
         required
         class="w-full px-4 py-3 bg-transparent border-b border-gray-300 dark:border-green-500/30 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-600 dark:focus:border-green-500 transition-colors"
@@ -96,11 +114,18 @@ const submitForm = async () => {
       <textarea
         id="message"
         v-model="form.message"
+        maxlength="5000"
         rows="6"
         required
         class="w-full px-4 py-3 bg-transparent border-b border-gray-300 dark:border-green-500/30 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-600 dark:focus:border-green-500 transition-colors resize-y"
         placeholder="Your message here..."
       ></textarea>
+    </div>
+
+    <!-- Honeypot: hidden from people and assistive tech; bots that fill it are rejected -->
+    <div class="hidden" aria-hidden="true">
+      <label for="contact_extra">Leave this empty</label>
+      <input id="contact_extra" v-model="form.contact_extra" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
     <button
@@ -113,7 +138,6 @@ const submitForm = async () => {
 
     <!-- Success/Error Messages -->
     <div
-      v-if="submitMessage"
       role="status"
       aria-live="polite"
       :class="submitSuccess ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'"
