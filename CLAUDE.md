@@ -21,7 +21,7 @@ There is no lint or test script configured.
 
 ## Tech Stack
 
-- **Astro 5** with `output: 'static'` — no server runtime, no backend, no database, no auth
+- **Astro 5** with `output: 'static'` — no database, no auth; the only server code is the contact form's Pages Function in `functions/`
 - **Vue 3** for interactive "islands" only (`@astrojs/vue`)
 - **Tailwind CSS** + `@tailwindcss/typography`, with a dark mode that uses a Matrix-green aesthetic
 - **Content Collections** for the blog (typed Markdown via Zod), plus MDX, RSS, and sitemap integrations
@@ -52,7 +52,7 @@ Data flows **from Astro to Vue via props at build time**. Example: `src/pages/bl
 - `MatrixTerminal.vue` — **disabled / unreferenced.** Typewriter "Wake up, Neo…" intro that transitioned into canvas Matrix rain, and used to be the `/` entry point. Kept on disk only; no page imports it. To restore, render it with `client:only="vue"` from a page of its own.
 - `BlogList.vue` — receives `posts` prop; client-side category filter + search
 - `ProjectsList.vue` — **projects are a hardcoded array inside the component** (not a content collection); category filter
-- `ContactForm.vue` — **the submit is currently a simulated no-op** (`setTimeout`, no real backend). Wiring it to a real endpoint is a known TODO.
+- `ContactForm.vue` — posts JSON to `/api/contact`, a Cloudflare Pages Function in `functions/api/contact.js` that emails the message through Resend. Needs the `RESEND_API_KEY` and `CONTACT_TO_EMAIL` secrets on the Pages project. `npm run dev` does not run Pages Functions, so submitting there shows the error message; use `wrangler pages dev dist` to exercise it.
 - `ThemeToggle.astro` — dark/light toggle
 
 ### Layout & SEO
